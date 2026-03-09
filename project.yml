@@ -1,0 +1,79 @@
+name: WeWeather
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    PRODUCT_NAME: $(TARGET_NAME)
+    MARKETING_VERSION: 1.0
+    CURRENT_PROJECT_VERSION: 1
+configs:
+  Debug: debug
+  Release: release
+schemes:
+  WeWeather:
+    build:
+      targets:
+        WeWeather: all
+        WeWeatherWidgetExtension: [build]
+        WeatherCore: [build]
+    test:
+      targets:
+        - WeWeatherTests
+targets:
+  WeatherCore:
+    type: framework
+    platform: macOS
+    sources:
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.codex.weweather.core
+        GENERATE_INFOPLIST_FILE: YES
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+  WeWeather:
+    type: application
+    platform: macOS
+    sources:
+      - WeWeather
+    dependencies:
+      - target: WeatherCore
+      - target: WeWeatherWidgetExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.codex.weweather
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: WeWeather
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @executable_path/../PlugIns"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  WeWeatherWidgetExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - WeWeatherWidget
+    dependencies:
+      - target: WeatherCore
+    info:
+      path: WeWeatherWidget/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.codex.weweather.widget
+        INFOPLIST_FILE: WeWeatherWidget/Info.plist
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  WeWeatherTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - WeWeatherTests
+    dependencies:
+      - target: WeatherCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.codex.weweather.tests
+        GENERATE_INFOPLIST_FILE: YES
