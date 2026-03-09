@@ -26,6 +26,8 @@
 		7FF0C6691FABE2CF54739866 /* WeatherCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49E2203799EE25A76C1A4496 /* WeatherCore.framework */; };
 		84D2D279D89CDE09088B64CA /* WeatherConditionMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7849F31AE2918BEB9B5CA168 /* WeatherConditionMapper.swift */; };
 		93C6883EB995C2DB15AA0EC8 /* WeWeatherWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F81B0C9CB2042CFF030C2C15 /* WeWeatherWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		958B568CC0912843B58E1B88 /* TemperatureOnlyWidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3048C1A481D58847558E0E00 /* TemperatureOnlyWidgetContent.swift */; };
+		A05C7B73CEF6BFF6FBE08888 /* TemperatureOnlyWidgetContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3508D79E2EB06578E30E046 /* TemperatureOnlyWidgetContentTests.swift */; };
 		D9488F667FC3BDB8E0C31230 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBFA0CD597A0E3639D3A76E /* ContentView.swift */; };
 		DB525CCE0221E5196CB34CDF /* WeatherCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49E2203799EE25A76C1A4496 /* WeatherCore.framework */; };
 		F39EFC5D6CC646C89CC8BE91 /* OpenMeteoResponseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0214BA99B2BD8866B9608B44 /* OpenMeteoResponseTests.swift */; };
@@ -107,6 +109,7 @@
 		24192DF7196A419149586DE4 /* WeWeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeWeatherWidget.swift; sourceTree = "<group>"; };
 		25057C83D21B1DEDF87A519A /* WeWeather.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WeWeather.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2FBFA0CD597A0E3639D3A76E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3048C1A481D58847558E0E00 /* TemperatureOnlyWidgetContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureOnlyWidgetContent.swift; sourceTree = "<group>"; };
 		37AD24844E034C5A0CE39219 /* WeatherEntryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherEntryModel.swift; sourceTree = "<group>"; };
 		3A43831F6DDE473121775F22 /* WeatherWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidgetEntryView.swift; sourceTree = "<group>"; };
 		3EECB9356C3029F4559AB332 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
@@ -122,6 +125,7 @@
 		C9E282946B732E83CBA17CE8 /* WeatherTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTimelineProvider.swift; sourceTree = "<group>"; };
 		D7105E017009C428BEE31D92 /* WeatherCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCache.swift; sourceTree = "<group>"; };
 		DFEE5499A43C7A403EF3DFD8 /* WeatherEntryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherEntryModelTests.swift; sourceTree = "<group>"; };
+		F3508D79E2EB06578E30E046 /* TemperatureOnlyWidgetContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureOnlyWidgetContentTests.swift; sourceTree = "<group>"; };
 		F81B0C9CB2042CFF030C2C15 /* WeWeatherWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WeWeatherWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FACBB5634B3726DE46AAB698 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -182,6 +186,7 @@
 			isa = PBXGroup;
 			children = (
 				9DB7A68B6CFCBF1AB5B8E926 /* OpenMeteoResponse.swift */,
+				3048C1A481D58847558E0E00 /* TemperatureOnlyWidgetContent.swift */,
 				D7105E017009C428BEE31D92 /* WeatherCache.swift */,
 				7849F31AE2918BEB9B5CA168 /* WeatherConditionMapper.swift */,
 				0E8DB8AB16836A72D4B279D9 /* WeatherEntryLoader.swift */,
@@ -215,6 +220,7 @@
 			isa = PBXGroup;
 			children = (
 				0214BA99B2BD8866B9608B44 /* OpenMeteoResponseTests.swift */,
+				F3508D79E2EB06578E30E046 /* TemperatureOnlyWidgetContentTests.swift */,
 				06BFAFD17547E46D5A24488A /* WeatherConditionMapperTests.swift */,
 				DFEE5499A43C7A403EF3DFD8 /* WeatherEntryModelTests.swift */,
 				C52F6200AF4FE693D77278DA /* WeatherTimelineProviderTests.swift */,
@@ -343,6 +349,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F39EFC5D6CC646C89CC8BE91 /* OpenMeteoResponseTests.swift in Sources */,
+				A05C7B73CEF6BFF6FBE08888 /* TemperatureOnlyWidgetContentTests.swift in Sources */,
 				2327BB227D1581771FCB4C2B /* WeatherConditionMapperTests.swift in Sources */,
 				5663CF1C90EDB5E09A41DC9A /* WeatherEntryModelTests.swift in Sources */,
 				0E6880E74EE8B88C611AD275 /* WeatherTimelineProviderTests.swift in Sources */,
@@ -376,6 +383,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				35BC2E645DB6E0B9D42BF6EF /* OpenMeteoResponse.swift in Sources */,
+				958B568CC0912843B58E1B88 /* TemperatureOnlyWidgetContent.swift in Sources */,
 				2FEB298E11DD017E6834E3EF /* WeatherCache.swift in Sources */,
 				84D2D279D89CDE09088B64CA /* WeatherConditionMapper.swift in Sources */,
 				0BC96ABBAA67A51E283F586E /* WeatherEntryLoader.swift in Sources */,
