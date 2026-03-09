@@ -1,15 +1,16 @@
 import SwiftUI
 import WidgetKit
+import WeatherCore
 
 struct WeWeatherWidget: Widget {
-    let kind = "WeWeatherWidget"
+    let kind = WeWeatherWidgetIdentity.kind
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: WeatherTimelineProvider()) { entry in
             WeatherWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Current Weather")
-        .description("Shows the current weather for 08005 in Fahrenheit and Celsius.")
+        .configurationDisplayName("WeWeather Temperatures")
+        .description("Shows only the current temperature for 08005 in Fahrenheit and Celsius.")
         .supportedFamilies([.systemSmall])
     }
 }

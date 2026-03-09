@@ -28,8 +28,10 @@
 		93C6883EB995C2DB15AA0EC8 /* WeWeatherWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F81B0C9CB2042CFF030C2C15 /* WeWeatherWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		958B568CC0912843B58E1B88 /* TemperatureOnlyWidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3048C1A481D58847558E0E00 /* TemperatureOnlyWidgetContent.swift */; };
 		A05C7B73CEF6BFF6FBE08888 /* TemperatureOnlyWidgetContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3508D79E2EB06578E30E046 /* TemperatureOnlyWidgetContentTests.swift */; };
+		A5A4A3EBF70A6673C2AEE8FA /* BuildDisplayInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2C04377B20F56412BE5D71 /* BuildDisplayInfoTests.swift */; };
 		D9488F667FC3BDB8E0C31230 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FBFA0CD597A0E3639D3A76E /* ContentView.swift */; };
 		DB525CCE0221E5196CB34CDF /* WeatherCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49E2203799EE25A76C1A4496 /* WeatherCore.framework */; };
+		F0348F7295FCD08CE4EB9788 /* BuildDisplayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D371103265EEE501DA0C75E /* BuildDisplayInfo.swift */; };
 		F39EFC5D6CC646C89CC8BE91 /* OpenMeteoResponseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0214BA99B2BD8866B9608B44 /* OpenMeteoResponseTests.swift */; };
 		F7DBF6B24AE3CB8A395449A2 /* WeatherCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 49E2203799EE25A76C1A4496 /* WeatherCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		FE4C53AA53409B270C1157C8 /* WeWeatherWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78A286649A5F60264EAAA047 /* WeWeatherWidgetBundle.swift */; };
@@ -117,6 +119,7 @@
 		4FC5CD8F9DAABC67DA58D5C9 /* WidgetExtensionMetadataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetExtensionMetadataTests.swift; sourceTree = "<group>"; };
 		7849F31AE2918BEB9B5CA168 /* WeatherConditionMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherConditionMapper.swift; sourceTree = "<group>"; };
 		78A286649A5F60264EAAA047 /* WeWeatherWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeWeatherWidgetBundle.swift; sourceTree = "<group>"; };
+		8D371103265EEE501DA0C75E /* BuildDisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildDisplayInfo.swift; sourceTree = "<group>"; };
 		9DB7A68B6CFCBF1AB5B8E926 /* OpenMeteoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMeteoResponse.swift; sourceTree = "<group>"; };
 		A5A182FC031EA2DF09EC21C0 /* WeWeatherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeWeatherApp.swift; sourceTree = "<group>"; };
 		B14E4DDFFF01B8C5B84DA48A /* WeWeatherTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WeWeatherTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -124,6 +127,7 @@
 		C52F6200AF4FE693D77278DA /* WeatherTimelineProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTimelineProviderTests.swift; sourceTree = "<group>"; };
 		C9E282946B732E83CBA17CE8 /* WeatherTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTimelineProvider.swift; sourceTree = "<group>"; };
 		D7105E017009C428BEE31D92 /* WeatherCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherCache.swift; sourceTree = "<group>"; };
+		DE2C04377B20F56412BE5D71 /* BuildDisplayInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildDisplayInfoTests.swift; sourceTree = "<group>"; };
 		DFEE5499A43C7A403EF3DFD8 /* WeatherEntryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherEntryModelTests.swift; sourceTree = "<group>"; };
 		F3508D79E2EB06578E30E046 /* TemperatureOnlyWidgetContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureOnlyWidgetContentTests.swift; sourceTree = "<group>"; };
 		F81B0C9CB2042CFF030C2C15 /* WeWeatherWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WeWeatherWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -185,6 +189,7 @@
 		49A7B39E6C4D823430780101 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				8D371103265EEE501DA0C75E /* BuildDisplayInfo.swift */,
 				9DB7A68B6CFCBF1AB5B8E926 /* OpenMeteoResponse.swift */,
 				3048C1A481D58847558E0E00 /* TemperatureOnlyWidgetContent.swift */,
 				D7105E017009C428BEE31D92 /* WeatherCache.swift */,
@@ -219,6 +224,7 @@
 		F2BED0A5F071E0FDCC126592 /* WeWeatherTests */ = {
 			isa = PBXGroup;
 			children = (
+				DE2C04377B20F56412BE5D71 /* BuildDisplayInfoTests.swift */,
 				0214BA99B2BD8866B9608B44 /* OpenMeteoResponseTests.swift */,
 				F3508D79E2EB06578E30E046 /* TemperatureOnlyWidgetContentTests.swift */,
 				06BFAFD17547E46D5A24488A /* WeatherConditionMapperTests.swift */,
@@ -348,6 +354,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A5A4A3EBF70A6673C2AEE8FA /* BuildDisplayInfoTests.swift in Sources */,
 				F39EFC5D6CC646C89CC8BE91 /* OpenMeteoResponseTests.swift in Sources */,
 				A05C7B73CEF6BFF6FBE08888 /* TemperatureOnlyWidgetContentTests.swift in Sources */,
 				2327BB227D1581771FCB4C2B /* WeatherConditionMapperTests.swift in Sources */,
@@ -382,6 +389,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F0348F7295FCD08CE4EB9788 /* BuildDisplayInfo.swift in Sources */,
 				35BC2E645DB6E0B9D42BF6EF /* OpenMeteoResponse.swift in Sources */,
 				958B568CC0912843B58E1B88 /* TemperatureOnlyWidgetContent.swift in Sources */,
 				2FEB298E11DD017E6834E3EF /* WeatherCache.swift in Sources */,
