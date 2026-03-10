@@ -3,8 +3,7 @@ import WeatherCore
 
 struct ContentView: View {
     private var buildInfo: BuildDisplayInfo {
-        let resourceValues = try? Bundle.main.bundleURL.resourceValues(forKeys: [.contentModificationDateKey])
-        return BuildDisplayInfo(buildDate: resourceValues?.contentModificationDate)
+        BuildDisplayInfo(metadata: BuildMetadata.fromInfoDictionary(Bundle.main.infoDictionary))
     }
 
     var body: some View {
@@ -15,7 +14,9 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Divider()
-            Text(buildInfo.buildLine)
+            Text(buildInfo.shaLine)
+                .font(.system(.body, design: .monospaced))
+            Text(buildInfo.commitLine)
                 .font(.system(.body, design: .monospaced))
             Text(buildInfo.widgetLine)
                 .font(.system(.body, design: .monospaced))

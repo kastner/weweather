@@ -289,6 +289,7 @@
 				717CD4B1F1C567F5FD1E7F06 /* Frameworks */,
 				6EE98FF3BC729CE29CC1B2E1 /* Embed Foundation Extensions */,
 				F9738617E67C242F4BD6ED65 /* Embed Frameworks */,
+				F6EBF961DDC9A47257AF1893 /* Embed Git Metadata */,
 			);
 			buildRules = (
 			);
@@ -354,6 +355,28 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F6EBF961DDC9A47257AF1893 /* Embed Git Metadata */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Git Metadata";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "APP_INFO_PLIST=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\nSHORT_SHA=\"$(git -C \"${SRCROOT}\" rev-parse --short HEAD 2>/dev/null || printf 'unavailable')\"\nCOMMIT_SUBJECT=\"$(git -C \"${SRCROOT}\" log -1 --pretty=%s 2>/dev/null || printf 'unavailable')\"\n/usr/bin/plutil -replace WeWeatherGitShortSHA -string \"${SHORT_SHA}\" \"${APP_INFO_PLIST}\"\n/usr/bin/plutil -replace WeWeatherGitCommitSubject -string \"${COMMIT_SUBJECT}\" \"${APP_INFO_PLIST}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		14A0815A23208A8B0C4BE851 /* Sources */ = {

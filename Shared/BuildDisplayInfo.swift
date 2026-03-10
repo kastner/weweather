@@ -4,30 +4,41 @@ public enum WeWeatherWidgetIdentity {
     public static let kind = "WeWeatherTemperatureWidgetV2"
 }
 
-public struct BuildDisplayInfo: Sendable, Equatable {
-    public let buildLine: String
-    public let widgetLine: String
+public struct BuildMetadata: Sendable, Equatable {
+    public static let shortSHAInfoKey = "WeWeatherGitShortSHA"
+    public static let commitSubjectInfoKey = "WeWeatherGitCommitSubject"
 
-    public init(buildDate: Date?, widgetKind: String = WeWeatherWidgetIdentity.kind, timeZone: TimeZone = .current) {
-        self.buildLine = "Build: \(Self.formattedBuildDate(buildDate, timeZone: timeZone))"
-        self.widgetLine = "Widget kind: \(widgetKind)"
+    public let shortSHA: String
+    public let commitSubject: String
+
+    public init(shortSHA: String, commitSubject: String) {
+        self.shortSHA = shortSHA
+        self.commitSubject = commitSubject
     }
 
-    private static func formattedBuildDate(_ buildDate: Date?, timeZone: TimeZone) -> String {
-        guard let buildDate else {
-            return "unavailable"
+    public static func fromInfoDictionary(_ infoDictionary: [String: Any]?) -> BuildMetadata? {
+        guard
+            let infoDictionary,
+            let shortSHA = infoDictionary[shortSHAInfoKey] as? String,
+            let commitSubject = infoDictionary[commitSubjectInfoKey] as? String,
+            !shortSHA.isEmpty,
+            !commitSubject.isEmpty
+        else {
+            return nil
         }
 
-        let formatter = DateFormatter()
-        formatter.calendar = Calendar(identifier: .gregorian)
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.timeZone = timeZone
-        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return BuildMetadata(shortSHA: shortSHA, commitSubject: commitSubject)
+    }
+}
 
-        let secondsFromGMT = timeZone.secondsFromGMT(for: buildDate)
-        let offsetHours = secondsFromGMT / 3600
-        let offsetSuffix = offsetHours == 0 ? "" : String(format: " GMT%+d", offsetHours)
+public struct BuildDisplayInfo: Sendable, Equatable {
+    public let shaLine: String
+    public let commitLine: String
+    public let widgetLine: String
 
-        return formatter.string(from: buildDate) + offsetSuffix
+    public init(metadata: BuildMetadata?, widgetKind: String = WeWeatherWidgetIdentity.kind) {
+        self.shaLine = "Git SHA: \(metadata?.shortSHA ?? "unavailable")"
+        self.commitLine = "Commit: \(metadata?.commitSubject ?? "unavailable")"
+        self.widgetLine = "Widget kind: \(widgetKind)"
     }
 }

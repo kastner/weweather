@@ -39,6 +39,15 @@ targets:
     platform: macOS
     sources:
       - WeWeather
+    postBuildScripts:
+      - name: Embed Git Metadata
+        basedOnDependencyAnalysis: false
+        script: |
+          APP_INFO_PLIST="${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
+          SHORT_SHA="$(git -C "${SRCROOT}" rev-parse --short HEAD 2>/dev/null || printf 'unavailable')"
+          COMMIT_SUBJECT="$(git -C "${SRCROOT}" log -1 --pretty=%s 2>/dev/null || printf 'unavailable')"
+          /usr/bin/plutil -replace WeWeatherGitShortSHA -string "${SHORT_SHA}" "${APP_INFO_PLIST}"
+          /usr/bin/plutil -replace WeWeatherGitCommitSubject -string "${COMMIT_SUBJECT}" "${APP_INFO_PLIST}"
     dependencies:
       - target: WeatherCore
       - target: WeWeatherWidgetExtension
