@@ -6,12 +6,13 @@ final class TemperatureOnlyWidgetTypographyTests: XCTestCase {
         let typography = TemperatureOnlyWidgetTypography.clockStyle
 
         XCTAssertEqual(typography.primaryValueSize, 76)
-        XCTAssertEqual(typography.primaryUnitSize, 24)
+        XCTAssertEqual(typography.primaryUnitSize, 28)
         XCTAssertEqual(typography.secondaryValueSize, 46)
-        XCTAssertEqual(typography.secondaryUnitSize, 16)
+        XCTAssertEqual(typography.secondaryUnitSize, 20)
         XCTAssertEqual(typography.weightName, "light")
         XCTAssertEqual(typography.designName, "SFProDisplay-Light")
-        XCTAssertEqual(typography.unitBaselineOffset, 4)
+        XCTAssertEqual(typography.previewCanvasDimension, 170)
+        XCTAssertEqual(typography.unitBaselineOffset, 0)
         XCTAssertEqual(typography.horizontalSpacing, -2)
     }
 }

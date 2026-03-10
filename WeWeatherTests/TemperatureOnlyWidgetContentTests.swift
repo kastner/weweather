@@ -19,4 +19,11 @@ final class TemperatureOnlyWidgetContentTests: XCTestCase {
         XCTAssertEqual(content.secondaryValue, "--°")
         XCTAssertEqual(content.secondaryUnit, "C")
     }
+
+    func testPreviewSamplesIncludeCurrentAndUnavailableCards() {
+        let samples = TemperatureOnlyWidgetPreviewSample.allCases
+
+        XCTAssertEqual(samples.map(\.title), ["Current", "Unavailable"])
+        XCTAssertEqual(samples.map(\.model), [.preview, .unavailable])
+    }
 }

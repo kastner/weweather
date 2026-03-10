@@ -1,7 +1,7 @@
 import Foundation
 
 public enum WeWeatherWidgetIdentity {
-    public static let kind = "WeWeatherTemperatureWidgetV2"
+    public static let kind = "WeWeatherWidget"
 }
 
 public struct BuildMetadata: Sendable, Equatable {
