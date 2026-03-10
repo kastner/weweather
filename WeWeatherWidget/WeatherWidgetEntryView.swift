@@ -7,17 +7,22 @@ struct WeatherWidgetEntryView: View {
     private var content: TemperatureOnlyWidgetContent {
         TemperatureOnlyWidgetContent(model: entry.model)
     }
+    private let typography = TemperatureOnlyWidgetTypography.clockStyle
 
     var body: some View {
         VStack(spacing: 8) {
             Text(content.primaryLine)
-                .font(.system(size: 44, weight: .bold, design: .rounded))
+                .font(.system(size: typography.primarySize, weight: .bold, design: .default))
+                .fontWidth(.compressed)
+                .monospacedDigit()
                 .foregroundStyle(.white)
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
 
             Text(content.secondaryLine)
-                .font(.system(size: 26, weight: .semibold, design: .rounded))
+                .font(.system(size: typography.secondarySize, weight: .semibold, design: .default))
+                .fontWidth(.compressed)
+                .monospacedDigit()
                 .foregroundStyle(.white.opacity(0.8))
                 .minimumScaleFactor(0.8)
                 .lineLimit(1)
