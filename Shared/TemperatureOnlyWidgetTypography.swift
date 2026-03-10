@@ -14,7 +14,7 @@ public struct TemperatureOnlyWidgetTypography: Sendable, Equatable {
         secondaryValueSize: 46,
         secondaryUnitSize: 16,
         weightName: "light",
-        designName: "default",
+        designName: "SFProDisplay-Light",
         unitBaselineOffset: 4,
         horizontalSpacing: -2
     )

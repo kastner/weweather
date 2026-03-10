@@ -59,13 +59,13 @@ struct WeatherWidgetEntryView: View {
     ) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: typography.horizontalSpacing) {
             Text(value)
-                .font(.system(size: valueSize, weight: .light, design: .default))
+                .font(.custom(typography.designName, size: valueSize))
                 .kerning(-2)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
             Text(unit)
-                .font(.system(size: unitSize, weight: .light, design: .default))
+                .font(.custom(typography.designName, size: unitSize))
                 .baselineOffset(typography.unitBaselineOffset)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
