@@ -10,7 +10,7 @@ struct WeatherWidgetEntryView: View {
     private let typography = TemperatureOnlyWidgetTypography.clockStyle
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 0) {
             temperatureLine(
                 value: content.primaryValue,
                 unit: content.primaryUnit,
@@ -57,15 +57,16 @@ struct WeatherWidgetEntryView: View {
         unitSize: Double,
         foregroundStyle: Color
     ) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 1) {
+        HStack(alignment: .firstTextBaseline, spacing: typography.horizontalSpacing) {
             Text(value)
-                .font(.custom(typography.fontName, size: valueSize))
-                .monospacedDigit()
+                .font(.system(size: valueSize, weight: .light, design: .default))
+                .kerning(-2)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
 
             Text(unit)
-                .font(.custom(typography.fontName, size: unitSize))
+                .font(.system(size: unitSize, weight: .light, design: .default))
+                .baselineOffset(typography.unitBaselineOffset)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }

@@ -2,14 +2,16 @@ import XCTest
 import WeatherCore
 
 final class TemperatureOnlyWidgetTypographyTests: XCTestCase {
-    func testClockStyleUsesRoundedFontWithLargerDigitsAndSmallerUnits() {
+    func testClockStyleUsesSFProLightWithLargerDigitsAndSmallerUnits() {
         let typography = TemperatureOnlyWidgetTypography.clockStyle
 
-        XCTAssertEqual(typography.fontName, "SF Pro Rounded")
-        XCTAssertEqual(typography.primaryValueSize, 60)
-        XCTAssertEqual(typography.primaryUnitSize, 34)
-        XCTAssertEqual(typography.secondaryValueSize, 36)
-        XCTAssertEqual(typography.secondaryUnitSize, 20)
-        XCTAssertEqual(typography.weightName, "regular")
+        XCTAssertEqual(typography.primaryValueSize, 76)
+        XCTAssertEqual(typography.primaryUnitSize, 24)
+        XCTAssertEqual(typography.secondaryValueSize, 46)
+        XCTAssertEqual(typography.secondaryUnitSize, 16)
+        XCTAssertEqual(typography.weightName, "light")
+        XCTAssertEqual(typography.designName, "default")
+        XCTAssertEqual(typography.unitBaselineOffset, 4)
+        XCTAssertEqual(typography.horizontalSpacing, -2)
     }
 }

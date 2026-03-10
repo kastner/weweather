@@ -15,12 +15,12 @@ public struct TemperatureOnlyWidgetContent: Sendable, Equatable {
     }
 
     private static func splitTemperatureDisplay(_ display: String) -> (value: String, unit: String) {
-        guard display.count >= 2 else {
+        guard !display.isEmpty else {
             return (display, "")
         }
 
-        let unit = String(display.suffix(2))
-        let value = String(display.dropLast(2))
+        let unit = String(display.suffix(1))
+        let value = String(display.dropLast(1))
         return (value, unit)
     }
 }

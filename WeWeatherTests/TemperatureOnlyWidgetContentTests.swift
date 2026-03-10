@@ -5,18 +5,18 @@ final class TemperatureOnlyWidgetContentTests: XCTestCase {
     func testContentSplitsFahrenheitAndCelsiusIntoValueAndUnit() {
         let content = TemperatureOnlyWidgetContent(model: .preview)
 
-        XCTAssertEqual(content.primaryValue, "54")
-        XCTAssertEqual(content.primaryUnit, "°F")
-        XCTAssertEqual(content.secondaryValue, "12")
-        XCTAssertEqual(content.secondaryUnit, "°C")
+        XCTAssertEqual(content.primaryValue, "54°")
+        XCTAssertEqual(content.primaryUnit, "F")
+        XCTAssertEqual(content.secondaryValue, "12°")
+        XCTAssertEqual(content.secondaryUnit, "C")
     }
 
     func testContentKeepsUnavailablePlaceholders() {
         let content = TemperatureOnlyWidgetContent(model: .unavailable)
 
-        XCTAssertEqual(content.primaryValue, "--")
-        XCTAssertEqual(content.primaryUnit, "°F")
-        XCTAssertEqual(content.secondaryValue, "--")
-        XCTAssertEqual(content.secondaryUnit, "°C")
+        XCTAssertEqual(content.primaryValue, "--°")
+        XCTAssertEqual(content.primaryUnit, "F")
+        XCTAssertEqual(content.secondaryValue, "--°")
+        XCTAssertEqual(content.secondaryUnit, "C")
     }
 }
