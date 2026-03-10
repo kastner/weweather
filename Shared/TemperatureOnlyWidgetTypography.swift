@@ -1,19 +1,17 @@
 public struct TemperatureOnlyWidgetTypography: Sendable, Equatable {
-    public let primarySize: Double
-    public let secondarySize: Double
-    public let primaryWeightName: String
-    public let secondaryWeightName: String
-    public let designName: String
-    public let widthName: String
-    public let usesMonospacedDigits: Bool
+    public let fontName: String
+    public let primaryValueSize: Double
+    public let primaryUnitSize: Double
+    public let secondaryValueSize: Double
+    public let secondaryUnitSize: Double
+    public let weightName: String
 
     public static let clockStyle = TemperatureOnlyWidgetTypography(
-        primarySize: 52,
-        secondarySize: 28,
-        primaryWeightName: "bold",
-        secondaryWeightName: "semibold",
-        designName: "default",
-        widthName: "compressed",
-        usesMonospacedDigits: true
+        fontName: "SF Pro Rounded",
+        primaryValueSize: 60,
+        primaryUnitSize: 34,
+        secondaryValueSize: 36,
+        secondaryUnitSize: 20,
+        weightName: "regular"
     )
 }

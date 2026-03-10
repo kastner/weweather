@@ -11,21 +11,21 @@ struct WeatherWidgetEntryView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Text(content.primaryLine)
-                .font(.system(size: typography.primarySize, weight: .bold, design: .default))
-                .fontWidth(.compressed)
-                .monospacedDigit()
-                .foregroundStyle(.white)
-                .minimumScaleFactor(0.7)
-                .lineLimit(1)
+            temperatureLine(
+                value: content.primaryValue,
+                unit: content.primaryUnit,
+                valueSize: typography.primaryValueSize,
+                unitSize: typography.primaryUnitSize,
+                foregroundStyle: .white
+            )
 
-            Text(content.secondaryLine)
-                .font(.system(size: typography.secondarySize, weight: .semibold, design: .default))
-                .fontWidth(.compressed)
-                .monospacedDigit()
-                .foregroundStyle(.white.opacity(0.8))
-                .minimumScaleFactor(0.8)
-                .lineLimit(1)
+            temperatureLine(
+                value: content.secondaryValue,
+                unit: content.secondaryUnit,
+                valueSize: typography.secondaryValueSize,
+                unitSize: typography.secondaryUnitSize,
+                foregroundStyle: .white.opacity(0.8)
+            )
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .containerBackground(for: .widget) {
@@ -47,6 +47,29 @@ struct WeatherWidgetEntryView: View {
                     .padding(1)
             }
         }
+    }
+
+    @ViewBuilder
+    private func temperatureLine(
+        value: String,
+        unit: String,
+        valueSize: Double,
+        unitSize: Double,
+        foregroundStyle: Color
+    ) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 1) {
+            Text(value)
+                .font(.custom(typography.fontName, size: valueSize))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+
+            Text(unit)
+                .font(.custom(typography.fontName, size: unitSize))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .foregroundStyle(foregroundStyle)
     }
 }
 

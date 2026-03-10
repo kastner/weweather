@@ -2,17 +2,21 @@ import XCTest
 import WeatherCore
 
 final class TemperatureOnlyWidgetContentTests: XCTestCase {
-    func testContentUsesOnlyFahrenheitAndCelsiusLines() {
+    func testContentSplitsFahrenheitAndCelsiusIntoValueAndUnit() {
         let content = TemperatureOnlyWidgetContent(model: .preview)
 
-        XCTAssertEqual(content.primaryLine, "54°F")
-        XCTAssertEqual(content.secondaryLine, "12°C")
+        XCTAssertEqual(content.primaryValue, "54")
+        XCTAssertEqual(content.primaryUnit, "°F")
+        XCTAssertEqual(content.secondaryValue, "12")
+        XCTAssertEqual(content.secondaryUnit, "°C")
     }
 
     func testContentKeepsUnavailablePlaceholders() {
         let content = TemperatureOnlyWidgetContent(model: .unavailable)
 
-        XCTAssertEqual(content.primaryLine, "--°F")
-        XCTAssertEqual(content.secondaryLine, "--°C")
+        XCTAssertEqual(content.primaryValue, "--")
+        XCTAssertEqual(content.primaryUnit, "°F")
+        XCTAssertEqual(content.secondaryValue, "--")
+        XCTAssertEqual(content.secondaryUnit, "°C")
     }
 }
